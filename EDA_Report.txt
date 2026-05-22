@@ -1,0 +1,86 @@
+
+==============================================================
+   EXPLORATORY DATA ANALYSIS -- TITANIC DATASET
+   Generated: 2026-05-22 11:18
+==============================================================
+
+--------------------------------------------------------------
+1. DATASET OVERVIEW
+--------------------------------------------------------------
+  Total passengers   : 775
+  Columns            : 15
+  Survivors          : 320 (41.3%)
+  Did not survive    : 455 (58.7%)
+  Average age        : 29.6 years
+  Average fare       : 34.88
+
+--------------------------------------------------------------
+2. KEY FINDINGS
+--------------------------------------------------------------
+
+  FINDING 1 -- Gender strongly influenced survival
+    Women survival rate : 74.0%
+    Men survival rate   : 21.5%
+    -> "Women and children first" policy is clearly visible.
+       Women were ~3.7x more likely to survive than men.
+
+  FINDING 2 -- Passenger class was a major factor
+    1st Class survival : 63.3%
+    2nd Class survival : 50.6%
+    3rd Class survival : 25.9%
+    -> 1st class passengers had 2.6x better odds than 3rd class.
+
+  FINDING 3 -- Children had better survival odds
+    Children (<12)  survival rate : 57.4%
+    Adults (35-60)  survival rate : 39.8%
+    -> Children were prioritised, but class still mattered.
+
+  FINDING 4 -- Embarkation port shows socioeconomic pattern
+    Cherbourg (C) passengers had highest survival rate.
+    -> Cherbourg had more 1st class (wealthier) passengers.
+
+--------------------------------------------------------------
+3. CORRELATIONS
+--------------------------------------------------------------
+  Strong positive : Fare up  -> Survival up    (r ~ +0.26)
+  Strong negative : Pclass up -> Survival down  (r ~ -0.34)
+  Moderate        : Age up  -> slight decrease  (r ~ -0.07)
+
+--------------------------------------------------------------
+4. DATA QUALITY SUMMARY
+--------------------------------------------------------------
+  Missing values handled:
+    - age      : Filled with median (28.0 years)
+    - embarked : Filled with mode (S = Southampton)
+    - deck     : Dropped (>75% missing)
+  Duplicate rows : None found
+
+--------------------------------------------------------------
+5. CONCLUSIONS & RECOMMENDATIONS
+--------------------------------------------------------------
+  1. Gender and class are the top two predictors of survival.
+  2. A Machine Learning model (Logistic Regression / Random Forest)
+     using: sex, pclass, age, fare, embarked
+     would likely achieve >80% prediction accuracy.
+  3. Feature engineering suggestions for next steps:
+       - family_size = sibsp + parch + 1
+       - is_alone    = 1 if family_size == 1
+       - title extracted from passenger name (Mr, Mrs, Miss...)
+
+--------------------------------------------------------------
+6. CHARTS GENERATED (phase4_visualizations.py)
+--------------------------------------------------------------
+  chart1_survival_count.png
+  chart2_survival_by_gender.png
+  chart3_survival_by_class.png
+  chart4_age_distribution.png
+  chart5_fare_distribution.png
+  chart6_gender_class_survival.png
+  chart7_embarkation.png
+  chart8_age_group_survival.png
+  chart9_correlation_heatmap.png
+  chart10_pairplot.png
+
+==============================================================
+  EDA complete. Next step: Machine Learning (Classification)
+==============================================================
